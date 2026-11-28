@@ -177,3 +177,47 @@ function analisar(limite) {
   console.log(`Maior gasto: ${maiorGasto.descricao} (${formatar(maiorGasto.valor)})`);
   console.table(relatorio);
 }
+// Passo 7: while que repete até o usuário digitar "sair" (ou cancelar).
+function consultarCategorias() {
+  const mensagem =
+    'Digite uma categoria (moradia, alimentacao, transporte ou lazer, sem acento) para ver o total gasto nela.\nDigite "sair" para encerrar:';
+
+  let consulta = prompt(mensagem);
+
+  // Condição de saída: Cancelar (null) ou a palavra "sair".
+  // Testar null primeiro evita erro ao chamar .trim() em null.
+  while (consulta !== null && consulta.trim().toLowerCase() !== "sair") {
+    const categoriaBuscada = consulta.trim().toLowerCase();
+    let totalCategoria = 0;
+    let quantidade = 0;
+
+    for (const item of lancamentos) {
+      if (item.categoria === categoriaBuscada) {
+        totalCategoria += item.valor;
+        quantidade++;
+      }
+    }
+
+    if (quantidade === 0) {
+      console.warn(`Nenhum lançamento na categoria "${categoriaBuscada}". Use o nome sem acento.`);
+    } else {
+      console.log(`Categoria ${categoriaBuscada}: ${quantidade} lançamento(s), total de ${formatar(totalCategoria)}`);
+    }
+
+    // Atualiza a variável da condição DENTRO do laço. Sem esta linha, o
+    // while repetiria para sempre (loop infinito) e travaria a página.
+    consulta = prompt(mensagem);
+  }
+
+  console.log("Consulta encerrada.");
+}
+
+// Fluxo principal
+const limiteInformado = lerLimite();
+
+if (limiteInformado === null) {
+  console.warn("Análise encerrada: sem um limite válido não há como classificar os gastos. Recarregue a página para tentar de novo.");
+} else {
+  analisar(limiteInformado);
+  consultarCategorias();
+}
