@@ -474,3 +474,54 @@ main h2 {
     transform: none;
   }
 }
+/* ==========================================================
+   Aula 11: cartões de metas e faixas
+   ========================================================== */
+
+/* Cartão de cada categoria (gerado pelo JavaScript) */
+.lancamento {
+  padding: var(--espaco);
+  border: 1px solid var(--cor-borda);
+  border-left: 0.375rem solid var(--cor-borda);
+  border-radius: var(--raio);
+  background-color: #ffffff;
+}
+
+.lancamento-percentual {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+
+.lancamento-rotulo {
+  margin: var(--espaco-sm) 0 0;
+  font-weight: bold;
+}
+
+/* Uma classe por faixa. Vêm depois de .lancamento e têm a mesma
+   especificidade, então vencem por ordem. O rótulo em texto garante que a
+   diferença não dependa só de cor. */
+.faixa-ok {
+  border-left-color: #2e7d32;
+  background-color: #e8f5e9;
+}
+
+.faixa-atencao {
+  border-left-color: #f9a825;
+  background-color: #fff8e1;
+}
+
+.faixa-estourada {
+  border-left-color: var(--cor-alerta);
+  background-color: #ffebee;
+}
+
+/* Linha de resumo gerada com reduce */
+.resumo {
+  margin: var(--espaco) 0 0;
+  padding: var(--espaco-sm) var(--espaco);
+  border-left: 4px solid var(--cor-primaria);
+  border-radius: var(--raio);
+  font-weight: bold;
+  background-color: var(--cor-primaria-clara);
+}
