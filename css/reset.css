@@ -1,0 +1,15 @@
+/* Etapa 1: reset mínimo */
+
+/* border-box global: width e height passam a incluir padding e border,
+   então nenhum elemento "estoura" a largura prevista. */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* Remove a margem padrão de 8px do navegador no body */
+body {
+  margin: 0;
+  padding: 0;
+}
