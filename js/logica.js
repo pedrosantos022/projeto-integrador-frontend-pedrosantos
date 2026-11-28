@@ -118,3 +118,62 @@ function dicaDaCategoria(categoria) {
 
   return dica;
 }
+/*
+  TESTE DE MESA (passo 9): três primeiras voltas do for...of de analisar(),
+  supondo que o usuário digitou limite = 400.
+  Faixas: Alto se valor >= 400 | Médio se valor >= 200 | Baixo se valor < 200
+
+  Volta | item         | valor   | faixa                 | totalGeral | quantidadeAltos | maiorGasto
+  ------+--------------+---------+-----------------------+------------+-----------------+-----------
+  início| -            | -       | -                     | 0,00       | 0               | Aluguel
+  1     | Aluguel      | 1200,00 | Alto (1200 >= 400)    | 1200,00    | 1               | Aluguel
+  2     | Supermercado | 870,50  | Alto (870,5 >= 400)   | 2070,50    | 2               | Aluguel
+  3     | Combustivel  | 245,90  | Médio (>= 200 e < 400)| 2316,40    | 2               | Aluguel
+
+  Conferência: no console.table, a coluna "acumulado" das 3 primeiras linhas
+  deve mostrar 1200, 2070.5 e 2316.4, e a coluna "faixa", Alto, Alto e Médio.
+*/
+
+// Passo 6: resumo com for...of. Padrões usados: contador, acumulador e máximo.
+function analisar(limite) {
+  let totalGeral = 0;                  // acumulador
+  let quantidadeAltos = 0;             // contador
+  let maiorGasto = lancamentos[0];     // máximo (começa no primeiro item)
+  const relatorio = [];
+
+  // for...of percorre os itens sem índice, então não existe erro de limite
+  // (o clássico "i <= length" que lê uma posição que não existe).
+  for (const item of lancamentos) {
+    const faixa = classificar(item.valor, limite);
+    const dica = dicaDaCategoria(item.categoria);
+
+    totalGeral += item.valor;
+
+    if (faixa === "Alto") {
+      quantidadeAltos++;
+    }
+
+    if (item.valor > maiorGasto.valor) {
+      maiorGasto = item;
+    }
+
+    relatorio.push({
+      descricao: item.descricao,
+      categoria: item.categoria,
+      valor: item.valor,
+      faixa: faixa,
+      acumulado: Number(totalGeral.toFixed(2)),
+      dica: dica
+    });
+  }
+
+  const media = totalGeral / lancamentos.length;
+
+  // Passo 8: frases com template literal e relatório com console.table
+  console.log(`Limite informado: ${formatar(limite)}`);
+  console.log(`Total de gastos: ${formatar(totalGeral)}`);
+  console.log(`Média por lançamento: ${formatar(media)}`);
+  console.log(`Gastos altos (a partir de ${formatar(limite)}): ${quantidadeAltos} de ${lancamentos.length}`);
+  console.log(`Maior gasto: ${maiorGasto.descricao} (${formatar(maiorGasto.valor)})`);
+  console.table(relatorio);
+}
