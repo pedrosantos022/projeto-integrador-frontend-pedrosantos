@@ -14,15 +14,35 @@
     <p class="destaque">Uma ferramenta simples para registrar receitas e despesas e acompanhar para onde vai o seu dinheiro todo mês.</p>
   </header>
     <nav class="navbar" aria-label="Navegação principal">
-    <a class="navbar-marca" href="#cabecalho-principal">Painel Financeiro</a>
-    <ul class="navbar-lista">
-      <li><a href="#titulo-funcionalidades">Funcionalidades</a></li>
-      <li><a href="#titulo-indicadores">Indicadores</a></li>
-      <li><a href="#titulo-resumo">Resumo</a></li>
-      <li><a href="#titulo-video">Vídeo</a></li>
-      <li><a href="#titulo-lancamento">Novo lançamento</a></li>
-    </ul>
-  </nav>
+      <a class="navbar-marca" href="#cabecalho-principal">Painel Financeiro</a>
+
+      <!-- Botão hambúrguer: só a estrutura. O clique vem numa aula futura. -->
+      <button class="navbar-toggle" type="button"
+            aria-label="Abrir menu de navegação"
+            aria-expanded="false"
+            aria-controls="menu-principal">
+        <span class="navbar-toggle-barra" aria-hidden="true"></span>
+        <span class="navbar-toggle-barra" aria-hidden="true"></span>
+        <span class="navbar-toggle-barra" aria-hidden="true"></span>
+      </button>
+
+      <ul class="navbar-lista" id="menu-principal">
+        <li>
+          <a class="ativo" href="#titulo-funcionalidades" aria-current="location">Funcionalidades</a>
+        </li>
+
+        <li class="tem-submenu">
+          <a href="#titulo-indicadores">Painel <span aria-hidden="true">▾</span></a>
+          <ul class="submenu">
+            <li><a href="#titulo-indicadores">Indicadores</a></li>
+            <li><a href="#titulo-resumo">Resumo do mês</a></li>
+            <li><a href="#titulo-video">Vídeo</a></li>
+          </ul>
+        </li>
+
+        <li><a href="#titulo-lancamento">Novo lançamento</a></li>
+      </ul>
+    </nav>
   <main>
     <section class="card" aria-labelledby="titulo-funcionalidades">
       <h2 id="titulo-funcionalidades">Funcionalidades previstas</h2>
