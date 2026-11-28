@@ -4,15 +4,18 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Painel de Controle Financeiro Pessoal</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <header>
+    <header id="cabecalho-principal">
     <h1>Painel de Controle Financeiro Pessoal</h1>
-    <p>Uma ferramenta simples para registrar receitas e despesas e acompanhar para onde vai o seu dinheiro todo mês.</p>
+    <p class="destaque">Uma ferramenta simples para registrar receitas e despesas e acompanhar para onde vai o seu dinheiro todo mês.</p>
   </header>
 
   <main>
-    <section aria-labelledby="titulo-funcionalidades">
+    <section class="card" aria-labelledby="titulo-funcionalidades">
       <h2 id="titulo-funcionalidades">Funcionalidades previstas</h2>
       <ul>
         <li>Cadastro de receitas e despesas</li>
@@ -22,7 +25,7 @@
       </ul>
     </section>
 
-    <section aria-labelledby="titulo-resumo">
+    <section class="card" aria-labelledby="titulo-resumo">
       <h2 id="titulo-resumo">Resumo do mês (exemplo)</h2>
 
       <table>
@@ -66,7 +69,7 @@
         <figcaption>Despesas do mês por categoria (exemplo).</figcaption>
       </figure>
     </section>
-        <section aria-labelledby="titulo-video">
+        <section class="card" aria-labelledby="titulo-video">
       <h2 id="titulo-video">Veja o painel em ação</h2>
 
       <!--
@@ -98,7 +101,7 @@
         <figcaption>Demonstração de como registrar um lançamento no painel.</figcaption>
       </figure>
     </section>
-        <section aria-labelledby="titulo-lancamento">
+        <section class="card" aria-labelledby="titulo-lancamento">
       <h2 id="titulo-lancamento">Novo lançamento</h2>
 
       <form action="#" method="get">
@@ -140,8 +143,8 @@
           </div>
         </fieldset>
 
-        <button type="submit">Registrar lançamento</button>
-        <button type="reset">Limpar campos</button>
+        <button class="botao" type="submit">Registrar lançamento</button>
+        <button class="botao" type="reset">Limpar campos</button>
       </form>
     </section>
   </main>
