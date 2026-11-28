@@ -36,3 +36,85 @@ const lancamentos = [
   { descricao: "Lanchonete",   valor: 45.00,   categoria: "alimentacao" },
   { descricao: "Streaming",    valor: 39.90,   categoria: "lazer" }
 ];
+// Faixa aceita para o limite digitado (em reais)
+const limiteMinimo = 1;
+const limiteMaximo = 100000;
+
+// Formata um número como moeda brasileira
+function formatar(valor) {
+  return valor.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+}
+
+// Passo 3: lê o limite com prompt e valida. Devolve um número ou null.
+function lerLimite() {
+  const resposta = prompt(
+    `Informe o valor limite (em reais) a partir do qual um gasto é considerado alto.\nEntre ${limiteMinimo} e ${limiteMaximo}:`
+  );
+
+  // 1) Cancelar devolve null. Precisa ser testado ANTES de usar .trim()
+  if (resposta === null) {
+    console.warn("Entrada cancelada.");
+    return null;
+  }
+
+  // 2) Vazio: Number("") vira 0, então o teste vem antes da conversão
+  if (resposta.trim() === "") {
+    console.warn("Entrada vazia.");
+    return null;
+  }
+
+  // 3) Conversão com Number(); aceita vírgula decimal ("400,50")
+  const valorLido = Number(resposta.trim().replace(",", "."));
+
+  // 4) Texto não numérico vira NaN (e NaN === NaN é false, por isso isNaN)
+  if (Number.isNaN(valorLido)) {
+    console.warn(`"${resposta}" não é um número.`);
+    return null;
+  }
+
+  // 5) Fora da faixa esperada
+  if (valorLido < limiteMinimo || valorLido > limiteMaximo) {
+    console.warn(`O limite deve estar entre ${limiteMinimo} e ${limiteMaximo}.`);
+    return null;
+  }
+
+  return valorLido;
+}
+
+// Passo 4: if / else if / else com 3 faixas. A ordem importa: a condição mais
+// restritiva (Alto) vem primeiro. Se "Médio" viesse antes, um gasto alto
+// também satisfaria a condição dele e seria classificado errado.
+function classificar(valor, limite) {
+  if (valor >= limite) {
+    return "Alto";
+  } else if (valor >= limite / 2) {
+    return "Médio";
+  } else {
+    return "Baixo";
+  }
+}
+
+// Passo 5: switch sobre a categoria, com break em todos os cases e default.
+function dicaDaCategoria(categoria) {
+  let dica;
+
+  switch (categoria) {
+    case "moradia":
+      dica = "Despesa fixa: renegocie o contrato periodicamente.";
+      break;
+    case "alimentacao":
+      dica = "Compare preços e planeje as compras da semana.";
+      break;
+    case "transporte":
+      dica = "Avalie rotas e alternativas mais baratas.";
+      break;
+    case "lazer":
+      dica = "Defina um teto mensal para esta categoria.";
+      break;
+    default:
+      dica = "Categoria sem dica cadastrada.";
+      break;
+  }
+
+  return dica;
+}
