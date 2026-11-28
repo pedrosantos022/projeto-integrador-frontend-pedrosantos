@@ -46,3 +46,36 @@ function classificarFaixa(percentual, limiteAtencao = 80) {
 function formatarMoeda(valor) {
   return valor.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
 }
+// map: gera uma lista NOVA com o resultado de cada item. O spread (...item)
+// copia o objeto, então o array original "categorias" não é alterado.
+function analisarCategorias(lista) {
+  return lista.map((item) => {
+    const percentual = calcularPercentualUsado(item.realizado, item.previsto);
+    const faixa = classificarFaixa(percentual);
+    return {
+      ...item,
+      percentual: percentual,
+      rotulo: faixa.rotulo,
+      classe: faixa.classe
+    };
+  });
+}
+
+// sort altera o array em que é chamado (Erro 4). Por isso copio com [...lista]
+// antes de ordenar: o array original continua intacto.
+function ordenarPorPercentual(lista) {
+  return [...lista].sort((a, b) => b.percentual - a.percentual);
+}
+
+// reduce: soma o previsto e o realizado de todas as categorias.
+function somarTotais(lista) {
+  return lista.reduce(
+    (acumulado, item) => {
+      return {
+        previsto: acumulado.previsto + item.previsto,
+        realizado: acumulado.realizado + item.realizado
+      };
+    },
+    { previsto: 0, realizado: 0 }
+  );
+}
