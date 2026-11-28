@@ -232,3 +232,144 @@ footer {
   text-align: center;
   font-size: 0.875rem;
 }
+/* ==========================================================
+   Aula 07: Flexbox, Grid e pseudo-classes
+   ========================================================== */
+
+/* Ao clicar num link da navbar, o título da seção não fica escondido
+   atrás da barra fixa. */
+main h2 {
+  scroll-margin-top: 4.5rem;
+}
+
+/* ---------- Navbar (Flexbox) ---------- */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  flex-wrap: wrap;               /* em tela estreita, os itens quebram de linha */
+  align-items: center;           /* alinha no eixo transversal (vertical) */
+  justify-content: space-between; /* marca à esquerda, menu à direita */
+  gap: var(--espaco-sm) var(--espaco);
+  padding: var(--espaco-sm) var(--espaco);
+  background-color: var(--cor-texto);
+}
+
+.navbar-marca {
+  font-size: 1.125rem;
+  font-weight: bold;
+}
+
+/* A lista também é um flex container: os <li> ficam lado a lado */
+.navbar-lista {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espaco-sm);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.navbar-lista li {
+  padding: 0;
+}
+
+/* :link e :visited juntos têm especificidade maior que o a:link global,
+   então os links da navbar ficam brancos mesmo depois de visitados. */
+.navbar a:link,
+.navbar a:visited {
+  display: block;
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--raio);
+  color: #ffffff;
+  text-decoration: none;
+}
+
+/* Estado interativo 1: hover */
+.navbar a:hover {
+  color: var(--cor-primaria);
+  background-color: var(--cor-primaria-clara);
+}
+
+/* Estado interativo 2: foco por teclado */
+.navbar a:focus-visible {
+  outline: 3px solid #ffffff;
+  outline-offset: 2px;
+  color: var(--cor-primaria);
+  background-color: var(--cor-primaria-clara);
+}
+
+/* ---------- Grade de indicadores (Grid) ---------- */
+
+/* repeat(auto-fit, minmax(...)): o navegador calcula quantas colunas de,
+   no mínimo, 12rem cabem na largura disponível e distribui o espaço
+   restante com 1fr. Responsivo sem nenhuma media query.
+   O min(12rem, 100%) evita que a coluna estoure em telas muito estreitas. */
+.grade {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(12rem, 100%), 1fr));
+  gap: var(--espaco);
+}
+
+.indicador {
+  padding: var(--espaco);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+  background-color: var(--cor-fundo);
+  transition: transform 0.2s ease;
+}
+
+.indicador h3 {
+  font-size: 1rem;
+}
+
+.indicador-valor {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+
+.indicador-nota {
+  margin: 0;
+  font-size: 0.875rem;
+  opacity: 0.85;
+}
+
+/* Animação de hover com transform, e não com width/height:
+   transform é tratado na etapa de composição (GPU) e NÃO altera o layout,
+   então os cards vizinhos e a grade não são recalculados (sem reflow).
+   Animar width/height forçaria o navegador a recalcular o layout da
+   grade inteira a cada quadro da animação. */
+.indicador:hover {
+  transform: translateY(-4px);
+}
+
+/* Pseudo-classes estruturais, usadas de forma intencional:
+   :first-child destaca o indicador principal (o saldo)
+   :last-child sinaliza o único card de alerta (a meta estourada) */
+.indicador:first-child {
+  border-color: var(--cor-primaria);
+  color: #ffffff;
+  background-color: var(--cor-primaria);
+}
+
+.indicador:last-child {
+  border-color: var(--cor-alerta);
+  border-left-width: 4px;
+}
+
+.indicador:last-child .indicador-valor {
+  color: var(--cor-alerta);
+}
+
+/* Respeita quem pediu menos movimento no sistema operacional */
+@media (prefers-reduced-motion: reduce) {
+  .indicador {
+    transition: none;
+  }
+
+  .indicador:hover {
+    transform: none;
+  }
+}
