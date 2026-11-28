@@ -79,3 +79,77 @@ function somarTotais(lista) {
     { previsto: 0, realizado: 0 }
   );
 }
+// ==========================================================
+// FUNÇÕES QUE MEXEM NA PÁGINA (DOM)
+// ==========================================================
+
+// Monta o cartão de uma categoria e o devolve. Uso createElement e
+// textContent, e não innerHTML: textContent trata tudo como texto puro,
+// então nenhum dado vira HTML por acidente.
+function criarCartao(item) {
+  const cartao = document.createElement("article");
+  // Uma classe fixa + uma classe por faixa. O CSS decide a aparência;
+  // o JavaScript decide quando cada classe vale.
+  cartao.classList.add("lancamento", item.classe);
+
+  const titulo = document.createElement("h3");
+  titulo.textContent = item.categoria;
+
+  const percentual = document.createElement("p");
+  percentual.classList.add("lancamento-percentual");
+  percentual.textContent = `${item.percentual.toLocaleString("pt-BR")}% da meta`;
+
+  const valores = document.createElement("p");
+  valores.textContent = `Realizado ${formatarMoeda(item.realizado)} de ${formatarMoeda(item.previsto)}`;
+
+  const rotulo = document.createElement("p");
+  rotulo.classList.add("lancamento-rotulo");
+  rotulo.textContent = item.rotulo;
+
+  cartao.append(titulo, percentual, valores, rotulo);
+  return cartao;
+}
+
+// Monta a linha de resumo.
+function criarResumo(totais, quantidadeEstouradas, totalCategorias) {
+  const percentualGeral = calcularPercentualUsado(totais.realizado, totais.previsto);
+
+  const resumo = document.createElement("p");
+  resumo.classList.add("resumo");
+  resumo.textContent =
+    `Total realizado: ${formatarMoeda(totais.realizado)} de ${formatarMoeda(totais.previsto)} previstos ` +
+    `(${percentualGeral.toLocaleString("pt-BR")}%). ` +
+    `Metas estouradas: ${quantidadeEstouradas} de ${totalCategorias}.`;
+  return resumo;
+}
+
+// Junta tudo e insere na página.
+function mostrarAnalise() {
+  // Seleciona o ponto de inserção e confirma que existe (Erro 5):
+  // querySelector devolve null se o seletor não achar nada.
+  const areaResultado = document.querySelector("#resultado");
+  if (areaResultado === null) {
+    console.error('Elemento "#resultado" não encontrado no HTML.');
+    return;
+  }
+
+  const analisadas = analisarCategorias(categorias);
+  const ordenadas = ordenarPorPercentual(analisadas);
+
+  // filter: separa só as categorias da faixa "estourada".
+  const estouradas = analisadas.filter((item) => item.classe === "faixa-estourada");
+
+  const totais = somarTotais(analisadas);
+
+  const grade = document.createElement("div");
+  grade.classList.add("grade");
+
+  // Um cartão por item, inserido com append.
+  for (const item of ordenadas) {
+    grade.append(criarCartao(item));
+  }
+
+  areaResultado.append(grade, criarResumo(totais, estouradas.length, analisadas.length));
+}
+
+mostrarAnalise();
