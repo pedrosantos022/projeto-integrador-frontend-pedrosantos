@@ -216,3 +216,101 @@ function calcularResumoMovimentos(visiveis, total) {
 function gerarProximoId(lista) {
   return lista.reduce((maior, item) => Math.max(maior, item.id), 0) + 1;
 }
+// ---------- Funções do DOM ----------
+
+// Elementos da página, selecionados uma vez (o script tem defer, então eles já existem).
+const listaMovimentos = document.querySelector("#lista");
+const campoBusca = document.querySelector("#busca");
+const botaoPendentes = document.querySelector("#botao-pendentes");
+const resumoMovimentos = document.querySelector("#resumo-movimentos");
+const formularioMovimento = document.querySelector("#form-lancamento");
+const mensagemFormulario = document.querySelector("#mensagem-form");
+
+// Monta o <li> de um item e o devolve. createElement + textContent + dataset:
+// os textos entram como TEXTO PURO, nunca como HTML. Assim, "<b>teste</b>"
+// aparece literalmente na tela em vez de virar negrito.
+function criarItemMovimento(item) {
+  const li = document.createElement("li");
+  li.classList.add("movimento");
+  li.classList.toggle("pago", item.pago);
+  li.dataset.id = String(item.id);   // o ouvinte da lista descobre o item por aqui
+
+  const texto = document.createElement("div");
+  texto.classList.add("movimento-texto");
+
+  const descricao = document.createElement("strong");
+  descricao.textContent = item.descricao;
+
+  const detalhes = document.createElement("span");
+  detalhes.textContent =
+    `${item.categoria} · ${formatarMoeda(item.valor)} · ${item.pago ? "Pago" : "Pendente"}`;
+
+  texto.append(descricao, detalhes);
+
+  const acoes = document.createElement("div");
+  acoes.classList.add("movimento-acoes");
+
+  // Botão com estado: o texto visível é fixo ("Pago") e quem muda é o
+  // aria-pressed. O aria-label começa com o texto visível e acrescenta o
+  // item, para o leitor de tela distinguir um botão do outro.
+  const botaoPago = document.createElement("button");
+  botaoPago.type = "button";
+  botaoPago.classList.add("botao", "botao-pequeno");
+  botaoPago.dataset.acao = "alternar-pago";
+  botaoPago.setAttribute("aria-pressed", String(item.pago));
+  botaoPago.setAttribute("aria-label", `Pago: ${item.descricao}`);
+  botaoPago.textContent = "Pago";
+
+  const botaoRemover = document.createElement("button");
+  botaoRemover.type = "button";
+  botaoRemover.classList.add("botao", "botao-pequeno", "botao-remover");
+  botaoRemover.dataset.acao = "remover";
+  botaoRemover.setAttribute("aria-label", `Remover: ${item.descricao}`);
+  botaoRemover.textContent = "Remover";
+
+  acoes.append(botaoPago, botaoRemover);
+  li.append(texto, acoes);
+  return li;
+}
+
+// Item exibido quando nenhum lançamento passa nos filtros.
+function criarItemVazio() {
+  const li = document.createElement("li");
+  li.classList.add("item-vazio");
+  li.textContent = "Nenhum lançamento para exibir com os filtros atuais.";
+  return li;
+}
+
+// Escreve o resumo na página. A região aria-live anuncia a mudança.
+function escreverResumoMovimentos(resumo) {
+  if (resumo.exibidos === 0) {
+    resumoMovimentos.textContent = `Nenhum lançamento encontrado (0 de ${resumo.total}).`;
+    return;
+  }
+
+  resumoMovimentos.textContent =
+    `Exibindo ${resumo.exibidos} de ${resumo.total} lançamentos. ` +
+    `Soma dos exibidos: ${formatarMoeda(resumo.valorExibido)}. ` +
+    `Pagos entre os exibidos: ${resumo.pagos}.`;
+}
+
+// Lê o array e os filtros, redesenha a lista e atualiza o resumo. Todo
+// evento termina chamando esta função: a tela nunca é alterada "na mão".
+function desenharMovimentos() {
+  const visiveis = filtrarMovimentos(
+    movimentos,
+    estadoMovimentos.busca,
+    estadoMovimentos.somentePendentes
+  );
+
+  const itens = visiveis.map(criarItemMovimento);
+  if (itens.length === 0) {
+    itens.push(criarItemVazio());
+  }
+
+  // replaceChildren troca todo o conteúdo de uma vez. Os ouvintes continuam
+  // funcionando porque estão na <ul>, que não é recriada, e não nos itens.
+  listaMovimentos.replaceChildren(...itens);
+
+  escreverResumoMovimentos(calcularResumoMovimentos(visiveis, movimentos.length));
+}
