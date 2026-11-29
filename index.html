@@ -144,6 +144,27 @@
       <!-- Área que o JavaScript preenche (js/script.js) -->
       <div id="resultado"></div>
     </section>
+    <section class="card" aria-labelledby="titulo-lista">
+      <h2 id="titulo-lista">Lançamentos do mês</h2>
+
+      <div class="filtros">
+        <div>
+          <label for="busca">Buscar por descrição ou categoria</label>
+          <input type="search" id="busca" name="busca" autocomplete="off">
+        </div>
+
+        <button class="botao" type="button" id="botao-pendentes" aria-pressed="false">
+          Mostrar só pendentes
+        </button>
+      </div>
+
+      <!-- aria-live: o leitor de tela anuncia o resumo quando ele muda -->
+      <p class="resumo" id="resumo-movimentos" aria-live="polite"></p>
+
+      <!-- tabindex="-1": permite devolver o foco à lista por JavaScript
+           (por exemplo, depois de remover um item), sem entrar na ordem do Tab -->
+      <ul class="lista-movimentos" id="lista" tabindex="-1"></ul>
+    </section>
 
     <section class="card" aria-labelledby="titulo-video">
       <h2 id="titulo-video">Veja o painel em ação</h2>
@@ -180,7 +201,7 @@
         <section class="card" aria-labelledby="titulo-lancamento">
       <h2 id="titulo-lancamento">Novo lançamento</h2>
 
-      <form action="#" method="get">
+      <form id="form-lancamento" action="#" method="get">
         <fieldset>
           <legend>Dados do lançamento</legend>
 
@@ -221,6 +242,7 @@
 
         <button class="botao" type="submit">Registrar lançamento</button>
         <button class="botao" type="reset">Limpar campos</button>
+        <p class="mensagem" id="mensagem-form" role="status"></p>
       </form>
     </section>
   </main>
