@@ -314,3 +314,109 @@ function desenharMovimentos() {
 
   escreverResumoMovimentos(calcularResumoMovimentos(visiveis, movimentos.length));
 }
+// ---------- Ouvintes (funções nomeadas) ----------
+
+// DELEGAÇÃO: um único ouvinte na <ul> atende todos os botões, inclusive os
+// de itens criados depois. closest() sobe a partir do ponto clicado até achar
+// o botão, então funciona mesmo se o clique cair em um elemento dentro dele.
+function tratarCliqueNaLista(evento) {
+  const botao = evento.target.closest("button[data-acao]");
+  if (botao === null || !listaMovimentos.contains(botao)) {
+    return;   // o clique não foi em um botão de ação
+  }
+
+  const li = botao.closest("li[data-id]");
+  if (li === null) {
+    return;
+  }
+
+  const id = Number(li.dataset.id);
+  const indice = movimentos.findIndex((item) => item.id === id);
+  if (indice === -1) {
+    return;
+  }
+
+  // 1) altera os dados  2) redesenha
+  if (botao.dataset.acao === "alternar-pago") {
+    movimentos[indice].pago = !movimentos[indice].pago;
+    desenharMovimentos();
+
+    // O redesenho cria botões novos e o foco do teclado se perderia.
+    // Devolvo o foco ao botão do mesmo item (ou à lista, se ele sumiu do filtro).
+    const novoBotao = listaMovimentos.querySelector(
+      `li[data-id="${id}"] button[data-acao="alternar-pago"]`
+    );
+    (novoBotao ?? listaMovimentos).focus();
+  } else if (botao.dataset.acao === "remover") {
+    movimentos.splice(indice, 1);
+    desenharMovimentos();
+    listaMovimentos.focus();   // o item removido não existe mais: foco na lista
+  }
+}
+
+// Botão com estado: alterna o filtro e o aria-pressed juntos.
+function tratarCliquePendentes() {
+  estadoMovimentos.somentePendentes = !estadoMovimentos.somentePendentes;
+  botaoPendentes.setAttribute("aria-pressed", String(estadoMovimentos.somentePendentes));
+  desenharMovimentos();
+}
+
+// Busca: o texto é mais uma informação lida por desenharMovimentos().
+function tratarBusca() {
+  estadoMovimentos.busca = campoBusca.value;
+  desenharMovimentos();
+}
+
+// Formulário: em vez de recarregar a página, adiciona um item ao array.
+function tratarEnvioFormulario(evento) {
+  evento.preventDefault();
+
+  const dados = new FormData(formularioMovimento);
+  const descricao = String(dados.get("descricao")).trim();
+  const categoria = String(dados.get("categoria")).trim();
+  const valor = Number(dados.get("valor"));
+
+  // O navegador já validou os campos; esta checagem é uma segunda camada.
+  if (descricao === "" || categoria === "" || Number.isNaN(valor) || valor <= 0) {
+    mensagemFormulario.textContent = "Preencha descrição, categoria e um valor maior que zero.";
+    return;
+  }
+
+  movimentos.push({
+    id: gerarProximoId(movimentos),
+    descricao: descricao,
+    categoria: categoria,
+    valor: valor,
+    pago: false
+  });
+
+  formularioMovimento.reset();
+  desenharMovimentos();
+  mensagemFormulario.textContent = `Lançamento "${descricao}" adicionado à lista.`;
+  document.querySelector("#descricao").focus();
+}
+
+// ---------- Inicialização: UMA função, chamada UMA vez ----------
+// Os ouvintes são registrados aqui e em nenhum outro lugar: não existe
+// registro dentro de função que roda várias vezes (evita ouvinte duplicado).
+function iniciarMovimentos() {
+  const elementos = [
+    listaMovimentos, campoBusca, botaoPendentes,
+    resumoMovimentos, formularioMovimento, mensagemFormulario
+  ];
+
+  // querySelector devolve null se não achar o elemento
+  if (elementos.includes(null)) {
+    console.error("Algum elemento da lista de lançamentos não foi encontrado no HTML (confira os ids).");
+    return;
+  }
+
+  listaMovimentos.addEventListener("click", tratarCliqueNaLista);
+  campoBusca.addEventListener("input", tratarBusca);
+  botaoPendentes.addEventListener("click", tratarCliquePendentes);
+  formularioMovimento.addEventListener("submit", tratarEnvioFormulario);
+
+  desenharMovimentos();   // a página já nasce preenchida
+}
+
+iniciarMovimentos();
