@@ -153,3 +153,66 @@ function mostrarAnalise() {
 }
 
 mostrarAnalise();
+// ==========================================================
+// Aula 12: eventos e DOM aprofundado
+// TEMA: lançamentos do mês (marcar como pago, remover, buscar, filtrar
+// e adicionar), com a tela sempre redesenhada a partir dos dados.
+// PADRÃO: evento → atualiza os dados → redesenha.
+// ==========================================================
+
+// Fonte de verdade: a lista da tela é desenhada a partir deste array.
+// 5 propriedades por item, com id. A soma dos valores é 2816,40.
+const movimentos = [
+  { id: 1, descricao: "Aluguel",         categoria: "Moradia",     valor: 1200.00, pago: true },
+  { id: 2, descricao: "Supermercado",    categoria: "Alimentação", valor: 870.50,  pago: true },
+  { id: 3, descricao: "Combustível",     categoria: "Transporte",  valor: 245.90,  pago: false },
+  { id: 4, descricao: "Show",            categoria: "Lazer",       valor: 310.00,  pago: false },
+  { id: 5, descricao: "Plano de saúde",  categoria: "Saúde",       valor: 80.00,   pago: true },
+  { id: 6, descricao: "Curso de inglês", categoria: "Educação",    valor: 110.00,  pago: false }
+];
+
+// Estado dos filtros. É const porque o objeto é sempre o mesmo; só as
+// propriedades dele mudam.
+const estadoMovimentos = { busca: "", somentePendentes: false };
+
+// ---------- Funções puras (calculam; não mexem na página) ----------
+
+// Tira acentos, maiúsculas e espaços das pontas: "Alimentação" e
+// "alimentacao" passam a ser comparáveis.
+function normalizarTexto(texto) {
+  return texto
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .trim();
+}
+
+// Devolve uma lista NOVA com os itens que passam nos filtros. Não altera o array recebido.
+function filtrarMovimentos(lista, busca, somentePendentes) {
+  const termo = normalizarTexto(busca);
+
+  return lista.filter((item) => {
+    if (somentePendentes && item.pago) {
+      return false;
+    }
+    if (termo === "") {
+      return true;
+    }
+    return (
+      normalizarTexto(item.descricao).includes(termo) ||
+      normalizarTexto(item.categoria).includes(termo)
+    );
+  });
+}
+
+// Calcula o resumo com reduce e filter. Só calcula: quem escreve na página é outra função.
+function calcularResumoMovimentos(visiveis, total) {
+  const valorExibido = visiveis.reduce((soma, item) => soma + item.valor, 0);
+  const pagos = visiveis.filter((item) => item.pago).length;
+  return { exibidos: visiveis.length, total: total, valorExibido: valorExibido, pagos: pagos };
+}
+
+// Próximo id livre: maior id existente + 1 (começa em 0 se a lista estiver vazia).
+function gerarProximoId(lista) {
+  return lista.reduce((maior, item) => Math.max(maior, item.id), 0) + 1;
+}
