@@ -1,7 +1,5 @@
 /*
   Aula 11: funções, arrays e DOM
-  TEMA: metas de gasto por categoria do Painel de Controle Financeiro Pessoal.
-  PADRÃO: processar (percentual da meta usado) → classificar (faixa) → mostrar.
 */
 
 // ---------- Dados ----------
@@ -16,7 +14,7 @@ const categorias = [
 ];
 
 // ==========================================================
-// FUNÇÕES QUE CALCULAM (não mexem na página)
+// FUNÇÕES QUE CALCULAM (não mexe na página)
 // ==========================================================
 
 // Processa: devolve quantos % da meta já foram usados.
@@ -79,9 +77,7 @@ function somarTotais(lista) {
     { previsto: 0, realizado: 0 }
   );
 }
-// ==========================================================
 // FUNÇÕES QUE MEXEM NA PÁGINA (DOM)
-// ==========================================================
 
 // Monta o cartão de uma categoria e o devolve. Uso createElement e
 // textContent, e não innerHTML: textContent trata tudo como texto puro,
@@ -155,9 +151,9 @@ function mostrarAnalise() {
 mostrarAnalise();
 // ==========================================================
 // Aula 12: eventos e DOM aprofundado
-// TEMA: lançamentos do mês (marcar como pago, remover, buscar, filtrar
+// > lançamentos do mês (marcar como pago, remover, buscar, filtrar
 // e adicionar), com a tela sempre redesenhada a partir dos dados.
-// PADRÃO: evento → atualiza os dados → redesenha.
+// > evento → atualiza os dados → redesenha.
 // ==========================================================
 
 // Fonte de verdade: a lista da tela é desenhada a partir deste array.
