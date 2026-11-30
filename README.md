@@ -1,55 +1,78 @@
 # Painel de Controle Financeiro Pessoal
- 
-Aplicação web acadêmica para o gerenciamento financeiro pessoal, desenvolvida como projeto do curso de Análise e Desenvolvimento de Sistemas.
- 
- **Projeto** 
- 
-> **Status:** versão 1.0, estrutura HTML5 semântica. Os recursos de cálculo e de armazenamento local estão planejados.
- 
-## Objetivo e público-alvo
- 
-Ajudar pessoas que estão começando a organizar a vida financeira a registrar receitas e despesas mensais de forma simples, com uma divisão de orçamento como referência didática (50% essenciais, 30% estilo de vida, 20% metas e reserva).
- 
-## Principais funcionalidades
- 
-- **Resumo do orçamento** em três categorias: Essenciais, Estilo de Vida e Metas e Reserva.
-- **Tabela de movimentações** com descrição, categoria e valor (dados de exemplo fictícios).
-- **Formulário de nova transação** com descrição, valor, data, tipo (receita/despesa) e categoria, com validação nativa do navegador (`required`, `min`, `step`, `maxlength`, `pattern`).
-- **Link para a [Calculadora do Cidadão (Banco Central)](https://www3.bcb.gov.br/CALCIDADAO/)** para simular juros compostos e rendimento da reserva.
-## Como visualizar / executar localmente
- 
-O projeto é estático: não precisa de instalação, build ou servidor.
 
+Projeto Integrador da disciplina **Desenvolvimento Front-end para Web**
 
-## Créditos e licenças de terceiros
- 
-| Recurso | Origem | Licença |
-|---|---|---|
-| HTML, textos e estrutura da página | Autoria própria |
-| Calculadora do Cidadão | [Banco Central do Brasil](https://www3.bcb.gov.br/CALCIDADAO/)|
- 
-O projeto **não utiliza** frameworks, bibliotecas JavaScript, fontes web nem ícones de terceiros.
- 
-## Decisões éticas e técnicas (resumo)
- 
-- **Privacidade:** não há backend, cookies, analytics nem coleta de dados pessoais; os dados do exemplo são fictícios. O formulário ainda usa `method="post"`, ponto que será corrigido (processamento local com JavaScript).
-- **Acessibilidade:** `lang="pt-BR"`, HTML semântico, `<label>` associado a cada campo, `fieldset`/`legend`, tabela com `th scope="col"` e texto de ajuda via `aria-describedby`.
-- **Sustentabilidade:** sem dependências externas e sem JavaScript, o que reduz tráfego de rede e processamento.
-- **IA:** uso declarado de ferramentas de IA na documentação, com revisão e responsabilidade humanas. Detalhes no relatório.
-- **Legal:** análise com base na LGPD (Lei nº 13.709/2018), com os limites de aplicação ao projeto acadêmico explicados no relatório.
-📄 **A análise completa está no Relatório Técnico (PDF):** [PREENCHER: link ou caminho do arquivo, ex. `docs/relatorio-tecnico.pdf`]
- 
-## Próximos passos
- 
-- [ ] Processar o formulário com JavaScript e salvar no `localStorage`.
-- [ ] Calcular saldo e percentual por grupo de orçamento.
-- [ ] Formatar valores em reais com `Intl.NumberFormat`.
-- [ ] Criar CSS.
-## Licença
- 
-[ESCOLHER: ex. Licença MIT. Adicione o arquivo `LICENSE` à raiz do repositório.]
- 
-## Autor
- 
-Pedro Henrique Dos Santos Silva · https://github.com/pedrosantos022 · Curso de Análise e Desenvolvimento de Sistemas
- 
+## Objetivo
+
+Um site simples e funcional para registrar lançamentos de gastos e acompanhar, mês a mês, para onde vai o dinheiro. Mostra quanto da meta de cada categoria já foi usado e sinaliza as metas estouradas, para ajudar a decidir antes de gastar mais.
+
+## Público
+
+Pessoas que estão começando a organizar as próprias finanças e não precisam de uma planilha complexa: estudantes, jovens adultos e famílias.
+
+## Funcionalidades
+
+**Implementadas**
+
+- Navegação fixa no topo (Flexbox e `position: sticky`) com menu suspenso.
+- Indicadores do mês e tabela de gastos previstos x realizados (valores de exemplo, fixos no HTML).
+- Análise de metas por categoria: percentual da meta usado, faixa (dentro da meta, perto do limite, meta estourada) e resumo geral.
+- Lista de lançamentos: marcar como pago, remover, buscar por texto, filtrar só pendentes e adicionar itens pelo formulário, sem recarregar a página.
+- Vídeo de demonstração em WebM e MP4, com poster.
+- Layout responsivo com CSS Grid e Flexbox.
+
+**Ainda não implementadas**
+
+- Receitas e saldo calculados automaticamente.
+- Salvamento dos lançamentos (ao recarregar a página, os dados voltam ao exemplo inicial).
+- Botão de menu hambúrguer sem função (só a estrutura existe).
+
+## Como visualizar
+
+1. Clone o repositório:
+   ```bash
+   git clone https://github.com/SEU-USUARIO/projeto-integrador-frontend-seunome.git
+   cd projeto-integrador-frontend-seunome
+   ```
+2. Abra a pasta no VS Code e use a extensão **Live Server** (botão *Go Live*)
+
+## Estrutura de pastas
+
+```
+.
+├── index.html
+├── css/
+│   ├── reset.css
+│   └── style.css
+├── js/
+│   ├── script.js      # análise de metas e lista de lançamentos (em uso)
+│   └── logica.js      # exercício da Aula 9 (não é carregado pela página)
+├── assets/
+│   ├── images/
+│   └── video/
+└── relatorio-projeto-final.pdf
+```
+
+## Créditos dos materiais externos
+
+| Material | Origem / licença |
+|---|---|
+| Bibliotecas, frameworks, APIs | Nenhum |
+| Vídeo `demo-painel` e poster | Gravação de tela própria |
+| Imagem `grafico_despesas.png` | Criada por IA ") |
+| Link externo | [Cidadania Financeira, Banco Central do Brasil](https://www.bcb.gov.br/cidadaniafinanceira) |
+
+Todos os valores, categorias e descrições do site são **fictícios**.
+
+## Principais decisões éticas e profissionais
+
+- **Privacidade:** o site não coleta, envia nem armazena dados pessoais. O formulário é tratado no navegador e os dados ficam só na memória da página. Nenhum cookie, `localStorage` ou serviço de terceiros é usado.
+- **Segurança:** todo texto digitado é inserido com `textContent`, nunca com `innerHTML`.
+- **Acessibilidade:** HTML semântico, labels associados, foco visível, `aria-live` no resumo, botões com `aria-pressed`, fontes em `rem` e respeito a `prefers-reduced-motion`. Limitação conhecida: o vídeo ainda não tem legendas.
+- **Sustentabilidade:** sem dependências externas, vídeo com `preload="none"` e poster, um único ouvinte de eventos na lista e redesenho apenas quando os dados mudam.
+- **Uso de IA:** o assistente Claude (Anthropic) foi usado como apoio na geração e explicação de código, comandos Git e rascunho do relatório. Todo o conteúdo foi testado, adaptado e revisado por mim. Detalhes na seção 7 do relatório.
+- **Limitações assumidas:** indicadores e tabela são exemplos fixos, ainda não calculados a partir dos lançamentos; o campo de e-mail do formulário não tem função e deve ser removido.
+
+## Documento oficial consultado
+
+Lei Geral de Proteção de Dados Pessoais (Lei nº 13.709/2018), art. 6º, inciso III (princípio da necessidade), usada para justificar a decisão de não coletar dados. Análise completa na seção 8 do relatório.
