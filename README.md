@@ -1,6 +1,7 @@
 # Painel de Controle Financeiro Pessoal
 
 Projeto Integrador da disciplina **Desenvolvimento Front-end para Web**
+Pedro Henrique Dos Santos Silva, 48869058, Análise e Desenvolvimento de Sistemas.
 
 ## Objetivo
 
@@ -36,6 +37,10 @@ Pessoas que estão começando a organizar as próprias finanças e não precisam
    ```
 2. Abra a pasta no VS Code e use a extensão **Live Server** (botão *Go Live*)
 
+## imagens
+
+![alt text](assets/images/imagem-desktop.png)
+![alt text](assets/images/imagem-mobile.png)
 ## Estrutura de pastas
 
 ```
